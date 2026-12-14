@@ -197,7 +197,7 @@ func _manual() -> void:
 		_diamond(p+Vector2(23,0),2,_fade(GOLD,.62),true)
 		_text(p+Vector2(48,0),moves[i],20,PAPER,null,-1)
 	_line(Vector2(x-21,y-158),Vector2(x-21,y+219),_fade(GOLD,.25))
-	_text(Vector2(x,y+260),"滚轮    调整视距          F12    保存截图",17,GOLD)
+	_text(Vector2(x,y+260),"滚轮  调整视距       T  篝火切换时辰       F12  截图",17,GOLD)
 
 func _fate(won: bool) -> void:
 	var col := GOLD if won else SCARLET
@@ -354,6 +354,14 @@ func _enemies() -> void:
 		var at := camera.unproject_position(e.p+Vector3.UP*(3.52 if boss else 2.33))
 		if not boss and (locked or dist<=9 or e.hp<e.maxhp):
 			_bar(at-Vector2(44,0),88,5,e.hp/float(e.maxhp),Color("d84e40"))
+		if e.act in ["attack","cast","slam"] and e.t<.62 and e.t>.18:
+			var pc := SCARLET if e.act=="slam" else GOLD
+			var q := at+Vector2(0,27)
+			draw_arc(q,15,0,TAU,36,_fade(INK,.83),4,true)
+			draw_arc(q,15,-PI/2,-PI/2+TAU*clampf((e.t-.18)/.44,0,1),36,pc,3,true)
+			_diamond(q,6,pc,true)
+			if e.act=="slam":
+				_text(q+Vector2(0,34),"震地  ·  跳跃",17,AMBER)
 		if e.act=="stun":
 			_text(at-Vector2(0,17),"破绽",16,AMBER)
 		if locked:

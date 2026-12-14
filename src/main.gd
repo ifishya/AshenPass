@@ -1,5 +1,6 @@
 extends Node3D
-const SAVE="user://pilgrim.cfg"
+var SAVE="user://pilgrim.cfg"
+var story=preload("res://src/story.gd").new()
 const UP=Vector3.UP
 const LIGHT=[.42,.41,.62]
 const FORM={"heavy":.87,"dodge":.45,"parry":.53,"blink":.4,"storm":.9,"heal":1.,"hurt":.38,"jump":.66,"dead":1.75}
@@ -61,18 +62,20 @@ var time=0.
 var hitstop=0.
 var fury=false
 var demo=false
-var photo=false
 var started=false
-var previous_state="title"
-var was_captured=false
 
 func _ready():
  DisplayServer.window_set_title("烬渡   /   ASHEN PASS     ·     失钟谷")
  demo="--tour" in OS.get_cmdline_user_args()
- photo="--photo" in OS.get_cmdline_user_args()
+ if demo:
+  var sandbox=OS.get_environment("ASHEN_TEST_PATH")
+  if sandbox.is_empty():sandbox="user://"
+  SAVE=sandbox.path_join("playtest.cfg")
+  if FileAccess.file_exists(SAVE):SAVE=SAVE+"."+str(Time.get_ticks_usec())
  add_child(sound)
  add_child(world)
  world.setup()
+ add_child(story)
  add_child(jin)
  add_child(fx)
  add_child(camera)
@@ -93,7 +96,9 @@ func _ready():
   var a=world.solve(ground(spec[1],spec[2]),.58)
   var life=[92.,68.,610.][spec[0]]
   enemies.append({"kind":spec[0],"home":a,"p":a,"model":n,"maxhp":life,"hp":life,"act":"","t":0.,"duration":1.,"cool":.4,"aggro":false,"turn":0,"dir":Vector3.BACK,"breaks":0.})
+ story.setup(self)
  read_save()
+ story.refresh()
  var canvas=CanvasLayer.new()
  add_child(canvas)
  hud=load("res://src/hud.gd").new()
@@ -117,17 +122,21 @@ func read_save():
  seals=clampi(cfg.get_value("road","seals",0),0,3)
  money=cfg.get_value("road","money",0)
  won=cfg.get_value("road","won",false)
- ghost=cfg.get_value("road","ghost",null)
+ ghost=cfg.get_value("road","ghost") if cfg.has_section_key("road","ghost") else null
  dropped=cfg.get_value("road","dropped",0)
  quality=clampi(cfg.get_value("settings","quality",1),0,2)
+ story.found=cfg.get_value("road","notes",0)
+ story.dusk=cfg.get_value("road","sunset",false)
  sound.muted=cfg.get_value("settings","muted",false)
 
 func save_game():
- if not started or demo:return
+ if not started:return
  var cfg=ConfigFile.new()
  if has_save:
   for k in ["level","checkpoint","seals","money","won","ghost","dropped"]:
    cfg.set_value("road",k,get(k))
+ cfg.set_value("road","notes",story.found)
+ cfg.set_value("road","sunset",story.dusk)
  cfg.set_value("settings","quality",quality)
  cfg.set_value("settings","muted",sound.muted)
  if cfg.save(SAVE+".tmp")==OK:
@@ -203,7 +212,7 @@ func restore():
 func respawn():
  hp=maxhp
  sp=100.
- flasks=3
+ flasks=4 if story.found==7 else 3
  focus=55.
  iframe=1.
  locked=-1
@@ -242,6 +251,17 @@ func _notification(what):
 
 func _input(ev):
  if not started or demo:return
+ if state in ["title","pause"] and (ev is InputEventMouseMotion or ev is InputEventMouseButton):
+  var pos=ev.position
+  var row=(pos.y-hud.size.y*.47-71.)/68.
+  if abs(pos.x-hud.size.x*.205)<182. and row>=-.43 and row<=2.43:
+   choice=roundi(row)
+   if ev is InputEventMouseButton and ev.pressed and ev.button_index==MOUSE_BUTTON_LEFT:
+    var press=InputEventKey.new()
+    press.keycode=KEY_ENTER
+    press.pressed=true
+    _input(press)
+  return
  if ev is InputEventMouseMotion and state=="play" and locked<0:
   yaw-=ev.relative.x*.003
   pitch=clamp(pitch-ev.relative.y*.0026,-.99,.51)
@@ -305,6 +325,20 @@ func _input(ev):
  if key==KEY_TAB:change("map")
  if key==KEY_Q:lock_target()
  if key==KEY_X and action=="":interact(true)
+ if key==KEY_T and action=="":
+  for camp in fires:
+   if p.distance_to(camp)<3.45:
+    story.dusk=not story.dusk
+    story.refresh()
+    sound.cue("rest")
+    notice("日暮　·　孤灯照野" if story.dusk else "清昼　·　山风渡谷")
+    save_game()
+    break
+ if key==KEY_N and won and action=="" and p.distance_to(fires[2])<3.45:
+  won=false
+  respawn()
+  notice("灰冠王重临　·　双印仍在")
+  save_game()
  var keys={KEY_SPACE:"dodge",KEY_F:"parry",KEY_E:"blink",KEY_R:"storm",KEY_1:"heal",KEY_CTRL:"jump",KEY_J:"light",KEY_K:"heavy"}
  if keys.has(key):queue_action(keys[key])
 
@@ -337,10 +371,12 @@ func interact(use):
    notice("双印合鸣　·　北方的王城已解除封印" if seals==3 else "钟印归位　·　尚缺一枚",4.)
    save_game()
   return
+ if story.read_note(use):return
  for i in fires.size():
   if p.distance_to(fires[i])>3.45:continue
   var price=level*50
-  prompt="X　歇息并记录归处　·　%d 余烬可升阶"%price
+  prompt="X　歇息并记录　·　%d 余烬升阶　　 T　切换时辰"%price
+  if won and i==2:prompt+="　　 N　再战灰冠王"
   if use:
    checkpoint=i
    if money>=price and level<20:
@@ -428,9 +464,11 @@ func consume(move):
    sound.cue("dodge")
   if a=="heavy":sound.cue("heavy")
   if a=="storm":
+   fx.constellation(p)
    iframe=.5
    sound.cue("magic")
   if a=="blink":
+   fx.wave(p,1.7,fx.ICE,.28)
    iframe=.36
    sound.cue("magic")
    var last=p
@@ -540,6 +578,10 @@ func hurt_enemy(e,dmg,strong):
  hitstop=.066 if strong else .033
  if e.hp<=0.:
   animate(e,"dead",1.25)
+  if e.kind==2:
+   for orb in shots:orb.node.queue_free()
+   shots.clear()
+   iframe=3.
   money+=[27,33,240][e.kind]
   if e.kind==2:
    won=true
@@ -621,7 +663,7 @@ func tick_ai(dt):
   var mage=e.kind==1
   var delta=flat(p-e.p)
   var dist=delta.length()
-  if dist>35. and e.act!="dead" and not e.aggro:
+  if dist>49. and e.act!="dead" and not e.aggro:
    e.model.visible=false
    continue
   e.model.visible=true
@@ -679,6 +721,7 @@ func tick_ai(dt):
     var a="cast" if casting else ("slam" if boss and e.turn%3==0 else "attack")
     var period={"cast":1.75,"attack":1.24,"slam":1.79}[a]
     animate(e,a,period*(.81 if fury and boss else 1.))
+    if a=="slam":fx.danger(e.p,e.duration*.62)
     if boss or dist<6.:sound.cue("warn")
    elif not casting and dist>reach*.57:
     speed=3.72 if boss else 2.62
@@ -709,9 +752,9 @@ func update_camera(dt):
  for i in range(1,23):
   var wanted=center+(offset+dir*distance)*(i/22.)
   var solved=world.solve(wanted,.18)
-  if flat(solved-wanted).length()>.09 and i>3:break
+  if flat(solved-wanted).length()>.09 and i>4:break
   final=wanted
-  final.y=max(final.y,solved.y+.24)
+  final.y=max(final.y,solved.y+.61)
  if final.distance_to(center)<.1:final=center+dir*.52
  camera.position=final+Vector3(randf_range(-1,1),randf_range(-1,1),0)*shake
  camera.look_at(center+offset*.8)
@@ -738,6 +781,7 @@ func _process(delta):
  if hitstop>0.:
   hitstop-=dt
   dt*=.15
+ story.tick(time)
  tick_player(dt)
  tick_ai(dt)
  update_shots(dt)
@@ -754,10 +798,16 @@ func snap(label,frames=18):
  print("QA ",label," fps=",snappedf(1000.*frames/max(1.,elapsed),.1)," draws=",Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)," tris=",Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
 
 func tour():
- await snap("portrait",42)
+ print("QA device ",RenderingServer.get_video_adapter_name())
+ await snap("portrait",48)
  restore()
  await snap("village",50)
- await snap("path",105)
+ await snap("path",180)
+ story.dusk=true
+ story.refresh()
+ await snap("dusk",66)
+ story.dusk=false
+ story.refresh()
  change("pause")
  await snap("menu")
  change("map")
@@ -791,17 +841,53 @@ func tour():
  await snap("boss",32)
  focus=100
  queue_action("storm")
- await snap("storm",21)
+ await snap("storm",36)
  await snap("battle",70)
+ fx.danger(enemies.back().p,.61)
+ await snap("warning",36)
  iframe=0.
  take_damage(enemies.back(),999.,false)
  await snap("death",45)
- await snap("return",200)
+ await snap("return",355)
  print("QA return ",state," ",p," hp=",hp)
- if state=="dead":restore()
+ if state!="play":push_error("Respawn failed")
+ var lost=dropped
+ if ghost!=null:
+  p=ghost
+  interact(true)
+  if money!=lost:push_error("Recovery failed")
+ print("QA recovered ",money)
+ money=0
+ seals=0
+ read_save()
+ print("QA reload=",money," seals=",seals," file=",FileAccess.file_exists(SAVE))
+ if money!=lost or seals!=3 or lost<=0:push_error("Save roundtrip failed")
+ p=ground(0,-49)
+ begin("parry",.53)
+ iframe=0
+ take_damage(enemies.back(),40.)
+ print("QA parry ",enemies.back().act," hp=",hp)
  hurt_enemy(enemies.back(),999.,true)
- await snap("win",110)
- print("QA end ",state)
+ await snap("win",190)
+ if state!="win":push_error("Win failed")
+ print("QA end ",state," screenshot ",get_viewport().get_texture().get_size())
+ change("play")
+ for item in story.points:
+  p=item[0]
+  story.read_note(true)
+ money=85
+ p=fires[1]
+ interact(true)
+ print("QA notes=",story.found," flask=",flasks," level=",level," checkpoint=",checkpoint)
+ if level!=2 or flasks!=4 or checkpoint!=1:push_error("Rest or upgrades failed")
+ quality=2
+ set_quality()
+ p=ground(0,61)
+ yaw=0.
+ await snap("high",135)
+ quality=0
+ set_quality()
+ await snap("low",135)
  sound.queue_free()
  for i in 4:await get_tree().process_frame
  get_tree().quit()

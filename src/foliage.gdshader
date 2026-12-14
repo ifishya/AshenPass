@@ -11,7 +11,7 @@ void vertex(){
  VERTEX.z+=sin(pos.z*2.+TIME*1.8)*COLOR.a*.036;
  tint=COLOR.rgb*INSTANCE_CUSTOM.rgb;
  if (!trees){
-  VERTEX*=1.-smoothstep(24.,37.,distance(pos,CAMERA_POSITION_WORLD));
+  VERTEX*=(1.-smoothstep(24.,37.,distance(pos,CAMERA_POSITION_WORLD)))*smoothstep(.68,1.76,distance(MODEL_MATRIX[3].xyz,CAMERA_POSITION_WORLD));
   tint*=.88+.13*sin(pos.x*.91+pos.z*.53)+.08*gust;
  } else {
   VERTEX.x+=.015*VERTEX.y*sin(TIME*1.48+pos.z*.14);

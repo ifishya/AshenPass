@@ -6,7 +6,7 @@ var trail_mesh=ImmediateMesh.new()
 var path=[]
 var materials={}
 var markers=[]
-var balls=[]
+
 var timer=0.
 var sparks=[]
 var trail_material
@@ -153,7 +153,7 @@ func tick(dt):
   obj.rotation.y+=dt*.83
   obj.position.y=1.38+sin(timer*2.)*.078
   obj.get_child(2).rotation.x+=dt
-  if randf()<dt*4 and obj.is_visible_in_tree():
+  if randf()<dt*3 and obj.is_visible_in_tree():
    burst(obj.global_position,ICE,1,1.)
  for i in range(sparks.size()-1,-1,-1):
   var a=sparks[i]
@@ -164,3 +164,42 @@ func tick(dt):
   if a[2]<=0:
    a[0].queue_free()
    sparks.remove_at(i)
+
+func constellation(at):
+ var geometry=PrismMesh.new()
+ geometry.size=Vector3(.133,1.21,.051)
+ for i in 14:
+  var dir=Vector3.FORWARD.rotated(Vector3.UP,TAU*i/14.)
+  var from=at+dir*2.6+Vector3.UP*(2.44+sin(i*1.2)*.4)
+  var root=Node3D.new()
+  add_child(root)
+  root.position=from
+  root.quaternion=Quaternion(Vector3.UP,(dir*.52-Vector3.UP).normalized())
+  mesh(root,geometry,mat(ICE,2.8),Vector3.UP*.56)
+  var bar=BoxMesh.new()
+  bar.size=Vector3(.265,.023,.032)
+  mesh(root,bar,mat(Color.WHITE,2.),Vector3.ZERO)
+  var grip=BoxMesh.new()
+  grip.size=Vector3(.046,.27,.045)
+  mesh(root,grip,mat(ICE,1.6),Vector3.DOWN*.12)
+  root.scale=Vector3.ONE*.05
+  var tween=create_tween()
+  tween.tween_property(root,"scale",Vector3.ONE,.14+i*.007)
+  tween.tween_property(root,"position",at+dir*4.3,.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+  tween.tween_property(root,"scale",Vector3.ONE*.02,.18)
+  tween.tween_callback(root.queue_free)
+
+func danger(at,seconds):
+ for j in 2:
+  var ring=TorusMesh.new()
+  ring.outer_radius=5.7
+  ring.inner_radius=5.64 if j==0 else 5.56
+  ring.rings=96
+  ring.ring_segments=6
+  var n=mesh(self,ring,mat(CRIMSON,2.4),at+Vector3.UP*.13)
+  var tween=create_tween()
+  if j==1:
+   n.scale=Vector3(.13,1.,.13)
+   tween.tween_property(n,"scale",Vector3.ONE,seconds)
+  else:tween.tween_interval(seconds)
+  tween.tween_callback(n.queue_free)
