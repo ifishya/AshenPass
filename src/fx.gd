@@ -203,3 +203,27 @@ func danger(at,seconds):
    tween.tween_property(n,"scale",Vector3.ONE,seconds)
   else:tween.tween_interval(seconds)
   tween.tween_callback(n.queue_free)
+
+func barrier(at):
+ var holder=Node3D.new()
+ add_child(holder)
+ holder.position=at
+ var color=Color(.09,.51,.87)
+ var glyph=mat(color,1.7)
+ for i in 3:
+  var hoop=TorusMesh.new()
+  hoop.outer_radius=2.73-i*.05
+  hoop.inner_radius=hoop.outer_radius-.019
+  hoop.rings=96
+  hoop.ring_segments=4
+  var n=mesh(holder,hoop,glyph,Vector3.UP*(.11 if i==0 else 1.56))
+  if i>0:n.rotation=Vector3(.47,0,.49*(1 if i==1 else -1))
+ for i in 18:
+  var diamond=SphereMesh.new()
+  diamond.radial_segments=4
+  diamond.rings=1
+  diamond.radius=.074
+  diamond.height=.36 if i%3==0 else .19
+  var d=Vector3.FORWARD.rotated(Vector3.UP,TAU*i/18)
+  mesh(holder,diamond,glyph,d*2.63+Vector3.UP*1.55)
+ return holder

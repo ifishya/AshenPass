@@ -5,7 +5,7 @@ config/use_custom_user_dir=true
 config/custom_user_dir_name="AshenPass"
 run/main_scene="res://boot.tscn"
 config/icon="res://icon.svg"
-config/version="0.1.0"
+config/version="0.1.1"
 boot_splash/bg_color=Color(0.028,0.046,0.065,1)
 boot_splash/show_image=false
 [display]

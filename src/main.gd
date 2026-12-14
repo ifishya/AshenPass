@@ -63,6 +63,8 @@ var hitstop=0.
 var fury=false
 var demo=false
 var started=false
+var closing=false
+var ward:Node3D
 
 func _ready():
  DisplayServer.window_set_title("烬渡   /   ASHEN PASS     ·     失钟谷")
@@ -97,6 +99,7 @@ func _ready():
   var life=[92.,68.,610.][spec[0]]
   enemies.append({"kind":spec[0],"home":a,"p":a,"model":n,"maxhp":life,"hp":life,"act":"","t":0.,"duration":1.,"cool":.4,"aggro":false,"turn":0,"dir":Vector3.BACK,"breaks":0.})
  story.setup(self)
+ ward=fx.barrier(enemies.back().home)
  read_save()
  story.refresh()
  var canvas=CanvasLayer.new()
@@ -107,6 +110,7 @@ func _ready():
  set_quality()
  title()
  started=true
+ get_tree().auto_accept_quit=false
  if demo:tour()
 
 func ground(x,z):
@@ -220,6 +224,7 @@ func respawn():
  boss_active=false
  for b in shots:b.node.queue_free()
  shots.clear()
+ ward.visible=seals!=3
  for i in 2:shrines[i].visible=not (seals&(1<<i))
  ghost_mark.visible=ghost!=null
  if ghost!=null:ghost_mark.position=ghost
@@ -243,14 +248,26 @@ func notice(s,seconds=2.7):
  toast_time=seconds
 
 func _notification(what):
- if not started or demo:return
- if what==NOTIFICATION_WM_WINDOW_FOCUS_OUT and state=="play":
+ if not started or closing:return
+ if what==NOTIFICATION_WM_WINDOW_FOCUS_OUT and state=="play" and not demo:
   from_title=false
   change("pause")
- if what==NOTIFICATION_WM_CLOSE_REQUEST:save_game()
+ if what==NOTIFICATION_WM_CLOSE_REQUEST:shutdown()
+
+func shutdown():
+ if closing:return
+ closing=true
+ save_game()
+ Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+ set_process(false)
+ set_process_input(false)
+ hud.queue_free()
+ sound.queue_free()
+ await get_tree().create_timer(.12).timeout
+ get_tree().quit()
 
 func _input(ev):
- if not started or demo:return
+ if not started or demo or closing:return
  if state in ["title","pause"] and (ev is InputEventMouseMotion or ev is InputEventMouseButton):
   var pos=ev.position
   var row=(pos.y-hud.size.y*.47-71.)/68.
@@ -305,8 +322,7 @@ func _input(ev):
    else:change("play")
   if key==KEY_ENTER or key==KEY_KP_ENTER:
    if choice==2:
-    save_game()
-    get_tree().quit()
+    shutdown()
    elif state=="title":
     if choice==0:restore()
     else:
@@ -363,6 +379,7 @@ func interact(use):
   prompt="X　收取"+["西","东"][i]+"钟印"
   if use:
    seals|=1<<i
+   ward.visible=seals!=3
    shrines[i].hide()
    focus=100.
    money+=35
@@ -761,7 +778,7 @@ func update_camera(dt):
  camera.fov=lerp(camera.fov,71. if velocity.length()>6. else 63.,min(1.,dt*4.))
 
 func _process(delta):
- if not started:return
+ if not started or closing:return
  var dt=min(delta,.05)
  time+=dt
  if state=="title":
@@ -782,6 +799,7 @@ func _process(delta):
   hitstop-=dt
   dt*=.15
  story.tick(time)
+ if ward.visible:ward.rotation.y=time*.21
  tick_player(dt)
  tick_ai(dt)
  update_shots(dt)
@@ -888,6 +906,4 @@ func tour():
  quality=0
  set_quality()
  await snap("low",135)
- sound.queue_free()
- for i in 4:await get_tree().process_frame
- get_tree().quit()
+ shutdown()
