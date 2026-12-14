@@ -1,0 +1,11 @@
+.godot/
+*.tmp
+*.log
+*.pck
+*.exe
+*.zip
+*.bak
+
+/art/land/
+/art/realm/
+*.import

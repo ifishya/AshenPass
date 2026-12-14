@@ -1,0 +1,122 @@
+{
+ "art/land/bark.jpg": [
+  "4e0093f407b3a1120a36de49a48ebe5a465a9a9b77e361c7a3e66866e115e404",
+  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tree_small_02/tree_small_02_diff_1k.jpg"
+ ],
+ "art/land/fern_02.bin": [
+  "fe1abb762bcbbc7ad9e86925c8080437a62add257d9280e9142fdc85c226e64c",
+  "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/fern_02/fern_02.bin"
+ ],
+ "art/land/fern_02.gltf": [
+  "33974295ee19670af4877705fc7d91f33f42d6302f0d44a625e072271223031f",
+  "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fern_02/fern_02_1k.gltf"
+ ],
+ "art/land/grass_ground_Diffuse.jpg": [
+  "a79cc5ed65af0f80261b39a383b64a8c5272c5144d724deb43dbc29f0e4cd19b",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_diff_1k.jpg"
+ ],
+ "art/land/grass_ground_nor_gl.jpg": [
+  "7000e2ccd479bb7b66dcdf4faef7b47554324566886314ca620cbf03e274e826",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_nor_gl_1k.jpg"
+ ],
+ "art/land/mossy_rock_Diffuse.jpg": [
+  "4dbf37f1b0465c9c8914213163923be159716f5b97fb6946437b6c5e143ef540",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_diff_1k.jpg"
+ ],
+ "art/land/mossy_rock_nor_gl.jpg": [
+  "232cdd6a9fdfd01bb8bb1f8f604c53dbca79fa0d3d7995edf85c9945757aa8df",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_nor_gl_1k.jpg"
+ ],
+ "art/land/rock_moss_set_01.bin": [
+  "de8360e6175879aaf02c171911069cf5f1852547f9ca7f10e440085dbcc3315e",
+  "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_moss_set_01/rock_moss_set_01.bin"
+ ],
+ "art/land/rock_moss_set_01.gltf": [
+  "c36675aca9c6b2be7785c2534cf413b03ec82a5a2a5407a2b1c0cdb0346c9727",
+  "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_01/rock_moss_set_01_1k.gltf"
+ ],
+ "art/land/rocky_trail_Diffuse.jpg": [
+  "7f20d83cd4a67f9c38abf72f39f5a3749a962e90bdc156998be027b1227a5bd6",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail/rocky_trail_diff_1k.jpg"
+ ],
+ "art/land/rocky_trail_nor_gl.jpg": [
+  "087b8912c8cf40a528965c4282a5b3e4be011da5790273ffcdb5bd2697bde7dd",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail/rocky_trail_nor_gl_1k.jpg"
+ ],
+ "art/land/sky.jpg": [
+  "495a565289afb5cb470c740f87cde0982a47981b2bc65dc95d8d28b60ee55ba6",
+  "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloppenheim_06.jpg"
+ ],
+ "art/land/textures/fern_02_arm_1k.jpg": [
+  "ebfb5d76ce9cbdaec20bcd22dce9b755f0b1b8650ef29ca13555e3e6961025d7",
+  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_arm_1k.jpg"
+ ],
+ "art/land/textures/fern_02_diff_1k.jpg": [
+  "a828a6e7b4c01c826911e2eac4b3afc7457dab7b3b392a31c681ed88b7d50029",
+  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_diff_1k.jpg"
+ ],
+ "art/land/textures/fern_02_nor_gl_1k.jpg": [
+  "45bce132c6e96a0864bc89ab5da51361ab3f4afa83a6669ae499ab5ca811f621",
+  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_nor_gl_1k.jpg"
+ ],
+ "art/land/textures/rock_moss_set_01_diff_1k.jpg": [
+  "40cea65d8aa4ee73a93b04af19963834d061eee9779c3fc2c1cba76eef812ccc",
+  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_01/rock_moss_set_01_diff_1k.jpg"
+ ],
+ "art/land/textures/rock_moss_set_01_nor_gl_1k.jpg": [
+  "eb4aad3f207f1dc5b624d74ae240372171626a66912bd71adf7bd3e518181d6e",
+  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_01/rock_moss_set_01_nor_gl_1k.jpg"
+ ],
+ "art/land/textures/rock_moss_set_01_rough_1k.jpg": [
+  "4d6ec46623abd8e2cdb855f59c7ce31873ad61b36b60e4de579e9e776a497c6b",
+  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_01/rock_moss_set_01_rough_1k.jpg"
+ ],
+ "art/realm/castle_wall_slates_arm.jpg": [
+  "b43fb950dc5396c5dc1b747191bb5e044c9d59ba6e9a8376cd0973faf367a01e",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/castle_wall_slates/castle_wall_slates_arm_1k.jpg"
+ ],
+ "art/realm/castle_wall_slates_Diffuse.jpg": [
+  "1c42fe616560553caf8f61f298750e6a2cee06bf2a4af9156a930057d02da003",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/castle_wall_slates/castle_wall_slates_diff_1k.jpg"
+ ],
+ "art/realm/castle_wall_slates_nor_gl.jpg": [
+  "9be1475eb6dde811e8cea0f950f2700ed75bc23c7b3fd66b6d7731c639b7faba",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/castle_wall_slates/castle_wall_slates_nor_gl_1k.jpg"
+ ],
+ "art/realm/grey_roof_tiles_arm.jpg": [
+  "cd00bc65d20defa8560adbe908bf9027e0e39b8ccf954eeab9fca7a3c5674281",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_roof_tiles/grey_roof_tiles_arm_1k.jpg"
+ ],
+ "art/realm/grey_roof_tiles_Diffuse.jpg": [
+  "f61107b70cf56074c9db09384a332620c94c678ed2baabfae78029a8242e49a3",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_roof_tiles/grey_roof_tiles_diff_1k.jpg"
+ ],
+ "art/realm/grey_roof_tiles_nor_gl.jpg": [
+  "99546fdc2978d0950a2c61fe94dbd4230bb7825944bb4e4e7ad586839fdc721d",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_roof_tiles/grey_roof_tiles_nor_gl_1k.jpg"
+ ],
+ "art/realm/white_plaster_rough_01_arm.jpg": [
+  "a9097eddee7fa503f8baa0f19406a67796d1b9ef6ca4e33d5f4d49298ae48c5f",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_01/white_plaster_rough_01_arm_1k.jpg"
+ ],
+ "art/realm/white_plaster_rough_01_Diffuse.jpg": [
+  "8d3b209ec5bbcee3db7a883c6c2eee982b7c18a268e6f43766ee540c7c28ebcb",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_01/white_plaster_rough_01_diff_1k.jpg"
+ ],
+ "art/realm/white_plaster_rough_01_nor_gl.jpg": [
+  "f9d15f0adb27a3cbcffe11bea7a14d486d036b0251e01ec24c3ca0ae05aef54b",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_01/white_plaster_rough_01_nor_gl_1k.jpg"
+ ],
+ "art/realm/wooden_planks_arm.jpg": [
+  "4f4201d86653299329a8f743b9b4962359cbcc2d5c306e64e6eaab4e27f05c77",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wooden_planks/wooden_planks_arm_1k.jpg"
+ ],
+ "art/realm/wooden_planks_Diffuse.jpg": [
+  "1273876d6f92fb1a1d29c1bb28f548a9256154187531e84f993b56e347f1d17b",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wooden_planks/wooden_planks_diff_1k.jpg"
+ ],
+ "art/realm/wooden_planks_nor_gl.jpg": [
+  "6c85ff0a410a2993cc09d25859d7d735bc05e9f15dc51393d2e58aa2ce8a0916",
+  "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wooden_planks/wooden_planks_nor_gl_1k.jpg"
+ ]
+}
